@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudy</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon" />
+  </head>
+
+  <body>
+    <div id="loader-container">
+      <div class="loader"></div>
+    </div>
+    <div id="content" style="display: none">
+      <!-- Botón modo oscuro/claro -->
+      <button id="toggle-dark-mode" aria-label="Cambiar tema">
+        <svg
+          id="theme-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <!-- Sol por defecto -->
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <form class="climaForm">
+        <input
+          type="text"
+          class="ciudadInput"
+          placeholder="Ingrese la ciudad"
+          required
+        />
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="resultado" style="display: none"></div>
+    </div>
+    <footer class="footer">
+      <p>© 2025 Cloudy | by Aaron Jimenez</p>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,279 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #cce3f1;
+  color: #000;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode {
+  background-color: #233348;
+  color: #fff;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* --- BOTÓN MODO OSCURO/CLARO --- */
+button[id="toggle-dark-mode"] {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+button[id="toggle-dark-mode"]:hover {
+  transform: scale(1.1);
+}
+
+#theme-icon {
+  color: #000;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode #theme-icon {
+  color: #fff;
+}
+
+.climaForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.ciudadInput {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #000;
+  background-color: #cce3f1;
+  border-radius: 10px;
+  width: 280px;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+}
+
+button[type="submit"] {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000000;
+  background: #cce3f1;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  transform: scale(1.05);
+  border: 2px solid #ffff;
+  background-color: #000;
+  color: #ffff;
+}
+
+.resultado {
+  background-color: #cce3f1;
+  padding: 40px;
+  box-shadow: 2px 2px 15px #ffff;
+  border-radius: 20px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease;
+}
+
+.resultado.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+  color: black;
+}
+
+.temperatura {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: black;
+}
+
+.descripcion {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: black;
+}
+
+.humedad,
+.viento {
+  font-size: 18px;
+  font-style: italic;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.error {
+  font-size: 22px;
+  color: gray;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.icono-clima {
+  width: 120px;
+  height: 120px;
+  margin: 15px 0;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+  transition: transform 0.5s ease;
+}
+
+.icono-clima:hover {
+  transform: scale(1.1);
+}
+
+/* --- MODO OSCURO --- */
+body.dark-mode .resultado {
+  background: linear-gradient(180deg, #2c3e50, #233348);
+  color: #fff;
+}
+
+body.dark-mode h1,
+body.dark-mode p {
+  color: #fff;
+}
+
+body.dark-mode button[type="submit"] {
+  background: linear-gradient(135deg, #18121200, #1f435b60);
+  border: 2px solid #ffff;
+  color: #fff;
+}
+
+body.dark-mode button[type="submit"]:hover {
+  background: #ffff;
+  color: #000;
+}
+
+body.dark-mode .ciudadInput {
+  background-color: #2c3e50;
+  color: #fff;
+  border: 2px solid #ffffff;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/*       PANTALLA DE CARGA     */
+
+.loader {
+  width: 80px;
+  height: 40px;
+  border-radius: 100px 100px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.loader:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -100%;
+  background: radial-gradient(farthest-side, #ffd738 80%, #0000) left 70% top
+      20% / 15px 15px,
+    radial-gradient(farthest-side, #020308 92%, #0000) left 65% bottom 19% /
+      12px 12px,
+    radial-gradient(farthest-side, #ecfefe 92%, #0000) left 70% bottom 20% /
+      15px 15px,
+    linear-gradient(#9eddfe 50%, #020308 0);
+  background-repeat: no-repeat;
+  animation: l5 2s infinite;
+}
+
+@keyframes l5 {
+  0%,
+  20% {
+    transform: rotate(0);
+  }
+  40%,
+  60% {
+    transform: rotate(0.5turn);
+  }
+  80%,
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+/*       RESPONSIVE     */
+
+@media (max-width: 900px) {
+  .resultado {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .climaForm {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ciudadInput,
+  button[type="submit"] {
+    width: 100%;
+  }
+
+  .resultado {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .temperatura {
+    font-size: 1.3rem;
+  }
+
+  .descripcion {
+    font-size: 1rem;
+  }
+
+  #toggle-dark-mode {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  #theme-icon {
+    font-size: 1.5rem;
+  }
+}
